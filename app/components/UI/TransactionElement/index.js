@@ -360,11 +360,15 @@ class TransactionElement extends PureComponent {
       selfSent =
         incoming && safeToChecksumAddress(tx.txParams.from) === selectedAddress;
     }
+    const nonce = tx.txParams?.nonce;
+    const shouldShowNonce =
+      (!incoming || selfSent) &&
+      tx.deviceConfirmedOn === WalletDevice.MM_MOBILE &&
+      nonce;
+
     return `${
-      (!incoming || selfSent) && tx.deviceConfirmedOn === WalletDevice.MM_MOBILE
-        ? `#${parseInt(tx.txParams.nonce, 16)} - ${toDateFormat(
-            tx.time,
-          )} ${strings(
+      shouldShowNonce
+        ? `#${parseInt(nonce, 16)} - ${toDateFormat(tx.time)} ${strings(
             'transactions.from_device_label',
             // eslint-disable-next-line no-mixed-spaces-and-tabs
           )}`
